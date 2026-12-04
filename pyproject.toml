@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyquickxorhash"
+version = "0.1.0"
+description = "Python C extension for QuickXorHash"
+requires-python = ">=3.13"
+license = "MIT"
+keywords = ["quickxorhash", "onedrive"]
+authors = [{ name = "OwOb" }]
+readme = "README.md"
+license-files = ["LICENSE"]
+
+[project.urls]
+Repository = "https://github.com/OwOb/pyquickxorhash"
+Issues = "https://github.com/OwOb/pyquickxorhash/issues"
+
+[tool.setuptools]
+packages = ["pyquickxorhash"]
+package-dir = { "" = "src" }
+
+[tool.setuptools.package-data]
+pyquickxorhash = ["py.typed", "*.pyi"]

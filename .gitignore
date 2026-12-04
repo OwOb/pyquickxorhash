@@ -1,0 +1,22 @@
+# VSCode
+.vscode/
+.claude/
+
+# C++ & CMake
+build/
+out/
+CMakeCache.txt
+CMakeFiles/
+*.cmake
+Makefile
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
