@@ -128,6 +128,20 @@ QuickXorHash 維護一個 160 位元的狀態。每個輸入位元組會被 XOR 
 
 Microsoft 在 [OneDrive 開發人員文件](https://learn.microsoft.com/zh-tw/onedrive/developer/code-snippets/quickxorhash)中說明了這個演算法，並附有 C# 參考實作。
 
+## 執行測試
+
+測試使用 [pytest](https://docs.pytest.org/)，並且是對已安裝的套件執行。在本機的複本中：
+
+```
+pip install .
+pip install --group test
+pytest
+```
+
+`--group` 需要 pip 25.1 以上。pip 版本較舊時，請改用 `pip install pytest`。修改 C 程式碼之後，要重新安裝套件。
+
+其中一個測試會雜湊超過 4 GiB 的資料，預設不會執行。要執行它，請使用 `pytest -m slow`。
+
 ## 授權
 
 [MIT](LICENSE)。

@@ -23,3 +23,16 @@ package-dir = { "" = "src" }
 
 [tool.setuptools.package-data]
 pyquickxorhash = ["py.typed", "*.pyi"]
+
+[dependency-groups]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]      # lets the test modules import tests/reference.py
+addopts = ["-ra", "-m", "not slow"]
+markers = ["slow: hashes more than 4 GiB of data (run with: pytest -m slow)"]
+
+[tool.pylint.basic]
+# Test functions are described by their names, so they need no docstring.
+no-docstring-rgx = "^(_|test_)"

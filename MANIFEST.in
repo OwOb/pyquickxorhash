@@ -1,0 +1,4 @@
+# setuptools only adds tests/test*.py to the sdist by itself; the tests also need
+# tests/reference.py, so include every Python file in the directory.
+recursive-include tests *.py
+include README.zh-TW.md

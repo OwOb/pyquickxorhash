@@ -128,6 +128,20 @@ QuickXorHash keeps a 160-bit state. Each input byte is XORed into the state at a
 
 Microsoft describes the algorithm, with a C# reference implementation, in the [OneDrive developer documentation](https://learn.microsoft.com/en-us/onedrive/developer/code-snippets/quickxorhash).
 
+## Running the tests
+
+The tests use [pytest](https://docs.pytest.org/) and run against the installed package. From a local clone:
+
+```
+pip install .
+pip install --group test
+pytest
+```
+
+`--group` needs pip 25.1 or later. With an older pip, run `pip install pytest` instead. Install the package again after changing the C code.
+
+One test hashes more than 4 GiB of data and is not run by default. To run it, use `pytest -m slow`.
+
 ## License
 
 [MIT](https://github.com/OwOb/pyquickxorhash/blob/main/LICENSE).
