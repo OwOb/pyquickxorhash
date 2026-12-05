@@ -5,17 +5,36 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pyquickxorhash"
 version = "0.1.0"
-description = "Python C extension for QuickXorHash"
+description = "QuickXorHash, the file hash used by OneDrive, with a hashlib-style interface"
 requires-python = ">=3.13"
 license = "MIT"
-keywords = ["quickxorhash", "onedrive"]
+keywords = ["quickxorhash", "onedrive", "sharepoint", "microsoft-graph", "hash", "checksum"]
 authors = [{ name = "OwOb" }]
 readme = "README.md"
 license-files = ["LICENSE"]
+# The license is given by `license` above, so there is no license classifier.
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Free Threading :: 2 - Beta",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
 
 [project.urls]
 Repository = "https://github.com/OwOb/pyquickxorhash"
 Issues = "https://github.com/OwOb/pyquickxorhash/issues"
+Changelog = "https://github.com/OwOb/pyquickxorhash/releases"
 
 [tool.setuptools]
 packages = ["pyquickxorhash"]
