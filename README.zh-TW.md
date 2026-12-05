@@ -17,28 +17,34 @@ QuickXorHash 是 Microsoft Graph 為 OneDrive 與 SharePoint 上的檔案回報�
 
 ## 需求
 
-- Python 3.13 以上（CPython）。
-- C 編譯器。目前尚未發布預先編譯的 wheel，所以安裝時會編譯擴充模組：
-  - Windows：Microsoft C++ Build Tools
-  - Linux：GCC 與 Python 開發標頭檔（例如 `python3-dev`）
-  - macOS：Xcode Command Line Tools
+Python 3.13 以上（CPython）。
 
-目前在 Linux x64、Windows x64 與 macOS arm64（Apple 晶片）上建置並測試。其他平台使用標準的 C 編譯器應該可以運作，但尚未驗證。
+以下平台提供預先編譯的 wheel，而且都經過測試：
+
+- Linux：x86_64 與 aarch64，glibc 或 musl 皆可
+- Windows：x64、x86 與 ARM64
+- macOS：x86_64（Intel）與 arm64（Apple 晶片）
+
+其中也包含 Python 3.14 以上的 free-threaded 版本。
+
+如果沒有適用於你的平台或 Python 版本的 wheel，pip 會在安裝時編譯擴充模組，這時需要 C 編譯器：
+
+- Windows：Microsoft C++ Build Tools
+- Linux：GCC 與 Python 開發標頭檔（例如 `python3-dev`）
+- macOS：Xcode Command Line Tools
+
+上面沒有列出的平台，使用標準的 C 編譯器應該可以運作，但尚未驗證。
 
 ## 安裝
 
-套件尚未發布到 PyPI，請從 GitHub 安裝：
+```
+pip install pyquickxorhash
+```
+
+如果要改從 GitHub 安裝開發中的版本，一律會編譯擴充模組：
 
 ```
 pip install git+https://github.com/OwOb/pyquickxorhash.git
-```
-
-或是從本機的複本安裝：
-
-```
-git clone https://github.com/OwOb/pyquickxorhash.git
-cd pyquickxorhash
-pip install .
 ```
 
 ## 使用方式
