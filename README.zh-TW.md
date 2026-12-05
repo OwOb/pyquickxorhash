@@ -12,7 +12,7 @@ QuickXorHash 是 Microsoft Graph 為 OneDrive 上的檔案回報的雜湊值，�
 
 - **`hashlib` 風格的物件。** 提供 `update()`、`digest()`、`hexdigest()`、`copy()`，以及 `name`、`digest_size`、`block_size` 屬性。這個類別也可以搭配 `hashlib.file_digest()` 使用。
 - **接受任何類位元組物件。** `bytes`、`bytearray`、`memoryview`，以及其他支援緩衝區協定的物件。
-- **適合多執行緒。** 雜湊 2048 位元組以上的資料時會釋放 GIL，而且每個物件都有自己的鎖，所以同一個物件可以在執行緒之間共用。
+- **適合多執行緒。** 雜湊 2048 位元組以上的資料時會釋放 GIL，而且每個物件都有自己的鎖，所以同一個物件可以在執行緒之間共用。也支援 free-threaded（無 GIL）版本的 Python。
 - **附型別資訊。** 套件內含型別存根檔。
 
 ## 需求

@@ -12,7 +12,7 @@ QuickXorHash is the hash that Microsoft Graph reports for files stored in OneDri
 
 - **`hashlib`-style objects.** `update()`, `digest()`, `hexdigest()` and `copy()`, with the `name`, `digest_size` and `block_size` attributes. The class also works with `hashlib.file_digest()`.
 - **Any bytes-like input.** `bytes`, `bytearray`, `memoryview` and other objects that support the buffer protocol.
-- **Thread-friendly.** The GIL is released while hashing 2048 bytes or more, and each object has its own lock, so one object can be shared between threads.
+- **Thread-friendly.** The GIL is released while hashing 2048 bytes or more, and each object has its own lock, so one object can be shared between threads. Free-threaded builds of Python are supported.
 - **Typed.** Type stubs are included.
 
 ## Requirements

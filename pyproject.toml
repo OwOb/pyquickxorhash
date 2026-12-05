@@ -34,9 +34,6 @@ addopts = ["-ra", "-m", "not slow"]
 markers = ["slow: hashes more than 4 GiB of data (run with: pytest -m slow)"]
 
 [tool.cibuildwheel]
-# The extension does not declare that it is safe without the GIL, so no
-# free-threaded wheels are built.
-skip = "cp3??t-*"
 test-groups = ["test"]
 test-command = "pytest {project}/tests"
 

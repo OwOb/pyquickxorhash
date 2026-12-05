@@ -12,7 +12,7 @@
 
 typedef struct {
     PyObject_HEAD
-    PyMutex mutex;      /* protects qxh_ctx while the GIL is released */
+    PyMutex mutex;      /* protects qxh_ctx when the GIL is released or disabled */
     qxh qxh_ctx;
 } QuickXorHashObject;
 
@@ -286,6 +286,14 @@ PyMODINIT_FUNC PyInit_pyquickxorhash_core(void) {
     if (m == NULL) {
         return NULL;
     }
+#ifdef Py_GIL_DISABLED
+    /* Every object locks its own state, so free-threaded Python can keep the
+     * GIL disabled. Without this it turns the GIL back on at import. */
+    if (PyUnstable_Module_SetGIL(m, Py_MOD_GIL_NOT_USED) < 0) {
+        Py_DECREF(m);
+        return NULL;
+    }
+#endif
     /* PyModule_AddObject steals the reference only on success. */
     Py_INCREF(&quickxorhash_type);
     if (PyModule_AddObject(m, "quickxorhash", (PyObject *)&quickxorhash_type) < 0) {

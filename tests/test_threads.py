@@ -4,8 +4,11 @@ The GIL is released while large inputs are hashed, so it is the lock inside each
 object, not the GIL, that keeps concurrent calls on one object from corrupting it.
 """
 
+import os
 import random
+import subprocess
 import sys
+import sysconfig
 import threading
 import time
 
@@ -131,3 +134,20 @@ def test_gil_is_released_while_hashing_large_data(target):
     hash_it = quickxorhash if target == "constructor" else quickxorhash().update
     # A busy machine can keep the main thread waiting once, hence the retries.
     assert any(resumed_during(lambda: hash_it(data)) for _ in range(3))
+
+
+@pytest.mark.skipif(
+    not sysconfig.get_config_var("Py_GIL_DISABLED"),
+    reason="needs a free-threaded build of Python",
+)
+def test_importing_the_package_keeps_the_gil_disabled():
+    # Free-threaded Python turns the GIL back on when it imports an extension
+    # module that has not declared that it is safe without it.
+    # A new process, so that this one's -X gil and PYTHON_GIL settings do not count.
+    code = "import sys, pyquickxorhash; print(sys._is_gil_enabled())"
+    environment = {name: value for name, value in os.environ.items() if name != "PYTHON_GIL"}
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        env=environment, capture_output=True, text=True, check=True,
+    )
+    assert result.stdout.strip() == "False", result.stderr
