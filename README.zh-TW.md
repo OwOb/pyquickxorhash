@@ -23,7 +23,7 @@ QuickXorHash 是 Microsoft Graph 為 OneDrive 上的檔案回報的雜湊值，�
   - Linux：GCC 與 Python 開發標頭檔（例如 `python3-dev`）
   - macOS：Xcode Command Line Tools
 
-目前只在 Windows x64 上建置並測試過。其他平台使用標準的 C 編譯器應該可以運作，但尚未驗證。
+目前在 Linux x64、Windows x64 與 macOS arm64（Apple 晶片）上建置並測試。其他平台使用標準的 C 編譯器應該可以運作，但尚未驗證。
 
 ## 安裝
 
