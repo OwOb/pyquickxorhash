@@ -17,28 +17,34 @@ QuickXorHash is the hash that Microsoft Graph reports for files stored in OneDri
 
 ## Requirements
 
-- Python 3.13 or later (CPython).
-- A C compiler. Prebuilt wheels are not published yet, so the extension is compiled when you install it:
-  - Windows: Microsoft C++ Build Tools
-  - Linux: GCC and the Python development headers (for example `python3-dev`)
-  - macOS: Xcode Command Line Tools
+Python 3.13 or later (CPython).
 
-The package is built and tested on Linux x64, Windows x64 and macOS arm64 (Apple silicon). Other platforms should work with a standard C compiler but have not been verified.
+Prebuilt wheels are built and tested for:
+
+- Linux: x86_64 and aarch64, with glibc or musl
+- Windows: x64, x86 and ARM64
+- macOS: x86_64 (Intel) and arm64 (Apple silicon)
+
+They cover the free-threaded builds of Python 3.14 and later as well.
+
+If there is no wheel for your platform or your build of Python, pip compiles the extension when it installs the package. That needs a C compiler:
+
+- Windows: Microsoft C++ Build Tools
+- Linux: GCC and the Python development headers (for example `python3-dev`)
+- macOS: Xcode Command Line Tools
+
+Platforms that are not listed above should work with a standard C compiler but have not been verified.
 
 ## Installation
 
-The package is not on PyPI yet. Install it from GitHub:
+```
+pip install pyquickxorhash
+```
+
+To install the development version from GitHub instead, which always compiles the extension:
 
 ```
 pip install git+https://github.com/OwOb/pyquickxorhash.git
-```
-
-Or from a local clone:
-
-```
-git clone https://github.com/OwOb/pyquickxorhash.git
-cd pyquickxorhash
-pip install .
 ```
 
 ## Usage
