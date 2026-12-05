@@ -23,7 +23,7 @@ QuickXorHash is the hash that Microsoft Graph reports for files stored in OneDri
   - Linux: GCC and the Python development headers (for example `python3-dev`)
   - macOS: Xcode Command Line Tools
 
-So far the package has been built and tested on Windows x64. Other platforms should work with a standard C compiler but have not been verified yet.
+The package is built and tested on Linux x64, Windows x64 and macOS arm64 (Apple silicon). Other platforms should work with a standard C compiler but have not been verified.
 
 ## Installation
 
