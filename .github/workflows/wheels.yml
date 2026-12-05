@@ -4,15 +4,23 @@ on:
   push:
     branches: [main]
   pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      testpypi:
+        description: Publish the result to TestPyPI
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 # A newer push to the same branch or pull request cancels the run in progress.
+# A release or a manual run is never cancelled, because it may be publishing.
 concurrency:
-  group: wheels-${{ github.ref }}
-  cancel-in-progress: true
+  group: wheels-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
 
 jobs:
   wheels:
@@ -61,3 +69,54 @@ jobs:
           name: sdist
           path: dist/*.tar.gz
           if-no-files-found: error
+
+  # Both publishing jobs use Trusted Publishing, so no token is stored anywhere.
+  # PyPI and TestPyPI identify this workflow by its file name and by the
+  # environment of the job; change either one there too.
+
+  publish-testpypi:
+    name: Publish to TestPyPI
+    if: github.event_name == 'workflow_dispatch' && inputs.testpypi
+    needs: [wheels, sdist]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/pyquickxorhash
+    permissions:
+      id-token: write
+    steps:
+      # Every artifact of this run is a wheel or the sdist.
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  publish-pypi:
+    name: Publish to PyPI
+    if: github.event_name == 'release'
+    needs: [wheels, sdist]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/p/pyquickxorhash
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      # A release tagged v1.2.3 (or 1.2.3) has to publish version 1.2.3.
+      - name: Check that the tag matches the package version
+        run: |
+          ls dist
+          test -f "dist/pyquickxorhash-${GITHUB_REF_NAME#v}.tar.gz"
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
