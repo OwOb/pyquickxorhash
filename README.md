@@ -4,7 +4,7 @@ English | [繁體中文](https://github.com/OwOb/pyquickxorhash/blob/main/README
 
 QuickXorHash for Python: a C extension with the same interface as the hash objects in [`hashlib`](https://docs.python.org/3/library/hashlib.html).
 
-QuickXorHash is the hash that Microsoft Graph reports for files stored in OneDrive, as the [`quickXorHash`](https://learn.microsoft.com/en-us/graph/api/resources/hashes) property. This package computes the same value locally, so you can check that a file was uploaded or downloaded intact.
+QuickXorHash is the hash that Microsoft Graph reports for files stored in OneDrive and SharePoint, as the [`quickXorHash`](https://learn.microsoft.com/en-us/graph/api/resources/hashes) property. This package computes the same value locally, so you can check that a file was uploaded or downloaded intact.
 
 **QuickXorHash is not a cryptographic hash.** It detects accidental changes to a file. It does not protect against deliberate tampering.
 

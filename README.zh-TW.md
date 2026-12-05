@@ -4,7 +4,7 @@
 
 Python 的 QuickXorHash 實作：以 C 擴充模組撰寫，介面與 [`hashlib`](https://docs.python.org/zh-tw/3/library/hashlib.html) 的雜湊物件相同。
 
-QuickXorHash 是 Microsoft Graph 為 OneDrive 上的檔案回報的雜湊值，也就是 [`quickXorHash`](https://learn.microsoft.com/zh-tw/graph/api/resources/hashes) 屬性。這個套件可以在本機算出相同的值，用來確認檔案上傳或下載後內容完整無誤。
+QuickXorHash 是 Microsoft Graph 為 OneDrive 與 SharePoint 上的檔案回報的雜湊值，也就是 [`quickXorHash`](https://learn.microsoft.com/zh-tw/graph/api/resources/hashes) 屬性。這個套件可以在本機算出相同的值，用來確認檔案上傳或下載後內容完整無誤。
 
 **QuickXorHash 不是密碼學雜湊。** 它能偵測檔案的意外變動，但無法防範蓄意竄改。
 
